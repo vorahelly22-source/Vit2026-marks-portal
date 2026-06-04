@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>VIT VTOP — Student Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --vit-blue:#0d4a8b;
+  --vit-blue-mid:#1a6bbf;
+  --vit-blue-light:#e8f2fd;
+  --vit-blue-pale:#f0f6ff;
+  --vit-accent:#f5a623;
+  --text-primary:#0f1923;
+  --text-secondary:#5a6678;
+  --text-muted:#8b97a8;
+  --border:#dde4ef;
+  --surface:#fff;
+  --bg:#f4f7fc;
+  --radius:10px;
+  --radius-lg:14px;
+}
+html,body{min-height:100vh;background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text-primary)}
+
+/* ─── HEADER ─── */
+.vit-header{background:linear-gradient(135deg,var(--vit-blue) 0%,var(--vit-blue-mid) 100%);padding:14px 24px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 12px rgba(13,74,139,0.25)}
+.vit-logo-ring{width:54px;height:54px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.vit-logo-ring svg{width:42px;height:42px}
+.vit-wordmark{color:#fff}
+.vit-wordmark .name{font-size:20px;font-weight:600;letter-spacing:0.4px}
+.vit-wordmark .sub{font-size:12px;opacity:0.8;margin-top:1px}
+
+/* ─── PAGES ─── */
+.page{display:none;max-width:680px;margin:0 auto;padding:28px 16px}
+.page.active{display:block}
+
+/* ─── LOGIN ─── */
+.login-wrap{min-height:calc(100vh - 82px);display:flex;align-items:center;justify-content:center;padding:20px 16px}
+.login-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2.5rem 2rem;width:100%;max-width:400px;box-shadow:0 4px 24px rgba(13,74,139,0.08)}
+.login-card h2{font-size:22px;font-weight:600;color:var(--text-primary);margin-bottom:6px}
+.login-card p{font-size:13.5px;color:var(--text-secondary);margin-bottom:1.8rem;line-height:1.6}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:12.5px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px}
+.form-group input{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:var(--radius);font-size:15px;font-family:'DM Mono',monospace;color:var(--text-primary);background:var(--surface);transition:border-color .15s,box-shadow .15s}
+.form-group input:focus{outline:none;border-color:var(--vit-blue-mid);box-shadow:0 0 0 3px rgba(26,107,191,0.12)}
+.btn-login{width:100%;padding:12px;background:var(--vit-blue);color:#fff;border:none;border-radius:var(--radius);font-size:14.5px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .15s,transform .1s}
+.btn-login:hover{background:var(--vit-blue-mid)}
+.btn-login:active{transform:scale(0.98)}
+.login-err{font-size:13px;color:#c0392b;background:#fdf0ee;border:1px solid #f5c6c0;border-radius:var(--radius);padding:9px 12px;margin-bottom:1rem;display:none}
+
+/* ─── STUDENT BANNER ─── */
+.student-banner{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;display:flex;align-items:center;gap:14px;margin-bottom:1.25rem}
+.stu-avatar{width:46px;height:46px;border-radius:50%;background:var(--vit-blue-light);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--vit-blue);flex-shrink:0}
+.stu-name{font-size:15.5px;font-weight:600;color:var(--text-primary)}
+.stu-meta{font-size:12.5px;color:var(--text-secondary);margin-top:2px}
+
+/* ─── SUMMARY STRIP ─── */
+.summary-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:1.25rem}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1rem;text-align:center}
+.stat-label{font-size:11.5px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.stat-val{font-size:22px;font-weight:700;color:var(--vit-blue)}
+
+/* ─── CREDITS BAR ─── */
+.credits-bar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1.1rem;margin-bottom:1.5rem}
+.credits-header{display:flex;justify-content:space-between;font-size:13px;color:var(--text-secondary);margin-bottom:8px}
+.credits-header strong{color:var(--text-primary)}
+.bar-track{background:#e4ecf7;border-radius:100px;height:8px;overflow:hidden}
+.bar-fill{background:linear-gradient(90deg,var(--vit-blue),var(--vit-blue-mid));height:100%;border-radius:100px;width:56.8%;transition:width .8s cubic-bezier(.4,0,.2,1)}
+
+/* ─── CATEGORY CARDS ─── */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:0.5rem}
+.cat-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:1.4rem 1rem;text-align:center;cursor:pointer;transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
+.cat-card:hover{border-color:var(--vit-blue-mid);background:var(--vit-blue-pale);transform:translateY(-2px);box-shadow:0 6px 20px rgba(13,74,139,0.1)}
+.cat-card svg{width:32px;height:32px;margin-bottom:10px;color:var(--vit-blue)}
+.cat-card span{display:block;font-size:13px;font-weight:600;color:var(--text-primary)}
+
+/* ─── BACK BTN ─── */
+.back-btn{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--border);border-radius:var(--radius);padding:8px 14px;font-size:13px;font-weight:500;color:var(--text-secondary);cursor:pointer;margin-bottom:1.25rem;font-family:'DM Sans',sans-serif;transition:background .12s,color .12s}
+.back-btn:hover{background:var(--surface);color:var(--vit-blue)}
+.back-btn svg{width:16px;height:16px}
+
+/* ─── SECTION TITLE ─── */
+.sec-title{font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.sec-title svg{width:18px;height:18px;color:var(--vit-blue)}
+
+/* ─── COURSE CARD ─── */
+.course-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem 1.25rem;margin-bottom:1rem}
+.course-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.course-name{font-size:14px;font-weight:600;color:var(--text-primary);line-height:1.4}
+.grade-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:100px;font-size:12px;font-weight:700;flex-shrink:0;white-space:nowrap}
+.g-s{background:#e2f6ee;color:#0a6b3e}
+.g-a{background:#deeeff;color:#0d4a8b}
+.g-b{background:#fff3e0;color:#7c4800}
+.g-c{background:#fde8e8;color:#9b1c1c}
+
+/* ─── MARKS TABLE ─── */
+.mt{width:100%;border-collapse:collapse;font-size:13px}
+.mt th{text-align:left;padding:6px 10px;font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--border);background:#fafbfd}
+.mt td{padding:7px 10px;border-bottom:1px solid #f0f3f8;color:var(--text-primary);line-height:1.4}
+.mt tr:last-child td{border-bottom:none}
+.mt .total td{background:#f0f6ff;font-weight:700;color:var(--vit-blue);border-top:1px solid #ccdff5}
+
+/* ─── SECTION WRAPPER ─── */
+.section{display:none}
+.section.active{display:block}
+
+/* ─── BOTTOM SUMMARY ─── */
+.bottom-summary{background:linear-gradient(135deg,var(--vit-blue-pale),#fff);border:1px solid #ccdff5;border-radius:var(--radius-lg);padding:1.1rem 1.25rem;margin-top:1rem}
+.bs-title{font-size:13px;font-weight:700;color:var(--vit-blue);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px}
+.bs-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bs-item{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:.75rem 1rem;text-align:center}
+.bs-item .bl{font-size:11.5px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px}
+.bs-item .bv{font-size:20px;font-weight:700;color:var(--vit-blue)}
+
+@media(max-width:480px){
+  .cat-grid{grid-template-columns:1fr;gap:10px}
+  .summary-strip{grid-template-columns:1fr 1fr}
+  .summary-strip .stat-card:last-child{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+
+<header class="vit-header">
+  <div class="vit-logo-ring">
+    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" r="58" fill="#0d4a8b"/>
+      <circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="60" y="72" text-anchor="middle" fill="#fff" font-size="36" font-weight="700" font-family="Georgia,serif">VIT</text>
+      <path d="M20 88 Q60 100 100 88" stroke="#f5a623" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="vit-wordmark">
+    <div class="name">VIT — Vellore Campus</div>
+    <div class="sub">Student Academic Portal &nbsp;·&nbsp; VTOP</div>
+  </div>
+</header>
+
+<!-- LOGIN PAGE -->
+<div id="pg-login" class="page active">
+  <div class="login-wrap">
+    <div class="login-card">
+      <h2>Sign in to VTOP</h2>
+      <p>Enter your registration number to access your academic records, marks, and grade reports.</p>
+      <div class="login-err" id="loginErr">&#9888; Invalid registration number. Please try again.</div>
+      <div class="form-group">
+        <label for="regIn">Registration number</label>
+        <input type="text" id="regIn" placeholder="e.g. 24BCE2890" autocomplete="off" spellcheck="false"/>
+      </div>
+      <button class="btn-login" onclick="doLogin()">View my results &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOME PAGE -->
+<div id="pg-home" class="page">
+  <div class="student-banner">
+    <div class="stu-avatar">HV</div>
+    <div>
+      <div class="stu-name">Helly Tejasbhai Vora</div>
+      <div class="stu-meta">24BCE2890 &nbsp;&middot;&nbsp; B.Tech CSE &nbsp;&middot;&nbsp; Vellore Campus &nbsp;&middot;&nbsp; 2024&ndash;2028</div>
+    </div>
+  </div>
+
+  <div class="summary-strip">
+    <div class="stat-card"><div class="stat-label">Semester GPA</div><div class="stat-val">8.13</div></div>
+    <div class="stat-card"><div class="stat-label">CGPA</div><div class="stat-val">8.02</div></div>
+    <div class="stat-card"><div class="stat-label">Credits</div><div class="stat-val">92<span style="font-size:14px;font-weight:500;color:var(--text-muted)">/162</span></div></div>
+  </div>
+
+  <div class="credits-bar">
+    <div class="credits-header"><strong>Credits completed</strong><span>92 out of 162</span></div>
+    <div class="bar-track"><div class="bar-fill"></div></div>
+  </div>
+
+  <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;font-weight:500">Select a category to view detailed marks:</p>
+
+  <div class="cat-grid">
+    <div class="cat-card" onclick="showSec('lab')">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 3h6M9 3v7l-4 8a1 1 0 00.9 1.5h12.2A1 1 0 0019 18l-4-8V3"/></svg>
+      <span>Lab courses</span>
+    </div>
+    <div class="cat-card" onclick="showSec('theory')">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 016.5 22H20V2H6.5A2.5 2.5 0 004 4.5v15z"/></svg>
+      <span>Theory courses</span>
+    </div>
+    <div class="cat-card" onclick="showSec('embedded')">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+      <span>Embedded courses</span>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION PAGE -->
+<div id="pg-sec" class="page">
+
+  <!-- LAB -->
+  <div id="sec-lab" class="section">
+    <button class="back-btn" onclick="goHome()"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Back to dashboard</button>
+    <div class="sec-title">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 3h6M9 3v7l-4 8a1 1 0 00.9 1.5h12.2A1 1 0 0019 18l-4-8V3"/></svg>
+      Lab courses
+    </div>
+
+    <div class="course-card">
+      <div class="course-head">
+        <div class="course-name">Design &amp; Analysis of Algorithms Lab</div>
+        <span class="grade-pill g-s">S &nbsp;|&nbsp; 95 &nbsp;|&nbsp; 1 cr</span>
+      </div>
+      <table class="mt">
+        <tr><th>Internal</th><th>Max</th><th>Scored</th></tr>
+        <tr><td>Internal 1</td><td>15</td><td>12</td></tr>
+        <tr><td>Internal 2</td><td>15</td><td>12</td></tr>
+        <tr><td>Internal 3</td><td>15</td><td>11</td></tr>
+        <tr><td>Internal 4</td><td>15</td><td>12</td></tr>
+        <tr><td>Internal 5</td><td>15</td><td>12</td></tr>
+        <tr class="total"><td>Total</td><td>75</td><td>59</td></tr>
+      </table>
+    </div>
+
+    <div class="course-card">
+      <div class="course-head">
+        <div class="course-name">Probability &amp; Statistics Lab</div>
+        <span class="grade-pill g-s">S &nbsp;|&nbsp; 92 &nbsp;|&nbsp; 1 cr</span>
+      </div>
+      <table class="mt">
+        <tr><th>Internal</th><th>Max</th><th>Scored</th></tr>
+        <tr><td>Internal 1</td><td>15</td><td>12</td></tr>
+        <tr><td>Internal 2</td><td>15</td><td>12</td></tr>
+        <tr><td>Internal 3</td><td>15</td><td>12</td></tr>
+        <tr><td>Internal 4</td><td>15</td><td>11</td></tr>
+        <tr><td>Internal 5</td><td>15</td><td>10</td></tr>
+        <tr class="total"><td>Total</td><td>75</td><td>57</td></tr>
+      </table>
+    </div>
+
+    <div class="course-card">
+      <div class="course-head">
+        <div class="course-name">Microprocessor &amp; Microcontrollers Lab</div>
+        <span class="grade-pill g-a">A &nbsp;|&nbsp; 86 &nbsp;|&nbsp; 1 cr</span>
+      </div>
+      <table class="mt">
+        <tr><th>Internal</th><th>Max</th><th>Scored</th></tr>
+        <tr><td>Internal 1</td><td>15</td><td>12</td></tr>
+        <tr><td>Internal 2</td><td>15</td><td>12</td></tr>
+        <tr><td>Internal 3</td><td>15</td><td>12</td></tr>
+        <tr><td>Internal 4</td><td>15</td><td>11</td></tr>
+        <tr><td>Internal 5</td><td>15</td><td>10</td></tr>
+        <tr class="total"><td>Total</td><td>75</td><td>57</td></tr>
+      </table>
+    </div>
+
+    <div class="course-card">
+      <div class="course-head">
+        <div class="course-name">Python Advanced Lab</div>
+        <span class="grade-pill g-a">A &nbsp;|&nbsp; 89 &nbsp;|&nbsp; 1 cr</span>
+      </div>
+      <table class="mt">
+        <tr><th>Internal</th><th>Max</th><th>Scored</th></tr>
+        <tr><td>Internal 1</td><td>15</td><td>12</td></tr>
+        <tr><td>Internal 2</td><td>15</td><td>10</td></tr>
+        <tr><td>Internal 3</td><td>15</td><td>12</td></tr>
+        <tr><td>Internal 4</td><td>15</td><td>10</td></tr>
+        <tr><td>Internal 5</td><td>15</td><td>11</td></tr>
+        <tr class="total"><td>Total</td><td>75</td><td>55</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- THEORY -->
+  <div id="sec-theory" class="section">
+    <button class="back-btn" onclick="goHome()"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Back to dashboard</button>
+    <div class="sec-title">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 016.5 22H20V2H6.5A2.5 2.5 0 004 4.5v15z"/></svg>
+      Theory courses
+    </div>
+
+    <div class="course-card">
+      <div class="course-head">
+        <div class="course-name">Qualitative Skills</div>
+        <span class="grade-pill g-a">A &nbsp;|&nbsp; 82.5 marks</span>
+      </div>
+      <table class="mt">
+        <tr><th>Component</th><th>Max</th><th>Scored</th><th>Weighted</th></tr>
+        <tr><td>Assessment 1</td><td>15</td><td>15</td><td>15.0</td></tr>
+        <tr><td>Assessment 2</td><td>15</td><td>15</td><td>15.0</td></tr>
+        <tr><td>CAT - I (÷2)</td><td>30</td><td>24</td><td>12.0</td></tr>
+        <tr><td>CAT - II (÷2)</td><td>30</td><td>25</td><td>12.5</td></tr>
+        <tr><td>Final Assessment (×0.8)</td><td>50</td><td>35</td><td>28.0</td></tr>
+        <tr class="total"><td>Total</td><td>100</td><td>—</td><td>82.5</td></tr>
+      </table>
+    </div>
+
+    <div class="course-card">
+      <div class="course-head">
+        <div class="course-name">Microprocessor &amp; Microcontrollers Theory</div>
+        <span class="grade-pill g-a">A &nbsp;|&nbsp; 79 marks</span>
+      </div>
+      <table class="mt">
+        <tr><th>Component</th><th>Max</th><th>Scored</th><th>Weighted</th></tr>
+        <tr><td>Assessment 1</td><td>15</td><td>15</td><td>15.0</td></tr>
+        <tr><td>Assessment 2</td><td>15</td><td>15</td><td>15.0</td></tr>
+        <tr><td>CAT - I (÷2)</td><td>30</td><td>24</td><td>12.0</td></tr>
+        <tr><td>CAT - II (÷2)</td><td>30</td><td>25</td><td>12.5</td></tr>
+        <tr><td>Final Assessment (×0.8)</td><td>50</td><td>31</td><td>24.5</td></tr>
+        <tr class="total"><td>Total</td><td>100</td><td>—</td><td>79.0</td></tr>
+      </table>
+    </div>
+
+    <div class="course-card">
+      <div class="course-head">
+        <div class="course-name">Theory of Computation</div>
+        <span class="grade-pill g-b">B &nbsp;|&nbsp; 72 marks</span>
+      </div>
+      <table class="mt">
+        <tr><th>Component</th><th>Max</th><th>Scored</th><th>Weighted</th></tr>
+        <tr><td>Assessment 1</td><td>15</td><td>15</td><td>15.0</td></tr>
+        <tr><td>Assessment 2</td><td>15</td><td>15</td><td>15.0</td></tr>
+        <tr><td>CAT - I (÷2)</td><td>30</td><td>24</td><td>12.0</td></tr>
+        <tr><td>CAT - II (÷2)</td><td>30</td><td>25</td><td>12.5</td></tr>
+        <tr><td>Final Assessment (×0.8)</td><td>50</td><td>22</td><td>17.5</td></tr>
+        <tr class="total"><td>Total</td><td>100</td><td>—</td><td>72.0</td></tr>
+      </table>
+    </div>
+
+    <div class="course-card">
+      <div class="course-head">
+        <div class="course-name">Probability &amp; Statistics</div>
+        <span class="grade-pill g-b">B &nbsp;|&nbsp; 69 marks</span>
+      </div>
+      <table class="mt">
+        <tr><th>Component</th><th>Max</th><th>Scored</th><th>Weighted</th></tr>
+        <tr><td>CAT - I (out of 50 → 15)</td><td>50</td><td>31</td><td>9.3</td></tr>
+        <tr><td>CAT - II (out of 50 → 15)</td><td>50</td><td>30</td><td>9.0</td></tr>
+        <tr><td>Quiz - I</td><td>10</td><td>10</td><td>10.0</td></tr>
+        <tr><td>Quiz - II</td><td>10</td><td>10</td><td>10.0</td></tr>
+        <tr><td>Quiz - III</td><td>10</td><td>10</td><td>10.0</td></tr>
+        <tr><td>Final Assessment (out of 100 → 40)</td><td>100</td><td>75</td><td>30.0</td></tr>
+        <tr class="total"><td>Total</td><td>100</td><td>—</td><td>69 marks</td></tr>
+      </table>
+    </div>
+
+    <div class="course-card">
+      <div class="course-head">
+        <div class="course-name">French</div>
+        <span class="grade-pill g-b">B &nbsp;|&nbsp; 62 marks</span>
+      </div>
+      <table class="mt">
+        <tr><th>Component</th><th>Max</th><th>Scored</th></tr>
+        <tr><td>Quiz - I</td><td>10</td><td>6</td></tr>
+        <tr><td>Quiz - II</td><td>10</td><td>7</td></tr>
+        <tr><td>Quiz - III</td><td>10</td><td>8</td></tr>
+        <tr class="total"><td>Quiz Total</td><td>30</td><td>21 → 62 marks overall</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- EMBEDDED -->
+  <div id="sec-embedded" class="section">
+    <button class="back-btn" onclick="goHome()"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Back to dashboard</button>
+    <div class="sec-title">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+      Embedded courses
+    </div>
+
+    <div class="course-card">
+      <div class="course-head">
+        <div class="course-name">Web Programming</div>
+        <span class="grade-pill g-b">B &nbsp;|&nbsp; 78 marks</span>
+      </div>
+      <table class="mt">
+        <tr><th>Detail</th><th>Value</th></tr>
+        <tr><td>Course type</td><td>Embedded / Skill-based</td></tr>
+        <tr><td>Final marks scored</td><td>78 / 100</td></tr>
+        <tr class="total"><td>Grade awarded</td><td>B</td></tr>
+      </table>
+    </div>
+
+    <div class="bottom-summary">
+      <div class="bs-title">Semester performance summary</div>
+      <div class="bs-grid">
+        <div class="bs-item"><div class="bl">Semester GPA</div><div class="bv">8.13</div></div>
+        <div class="bs-item"><div class="bl">CGPA</div><div class="bv">8.02</div></div>
+      </div>
+      <div style="margin-top:10px;font-size:13px;color:var(--text-secondary)">Credits completed: <strong style="color:var(--vit-blue)">92 out of 162</strong></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function doLogin(){
+  var v=document.getElementById('regIn').value.trim().toUpperCase();
+  var err=document.getElementById('loginErr');
+  if(v==='24BCE2890'){
+    err.style.display='none';
+    document.getElementById('pg-login').classList.remove('active');
+    document.getElementById('pg-home').classList.add('active');
+  } else {
+    err.style.display='block';
+  }
+}
+document.getElementById('regIn').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
+function showSec(s){
+  document.getElementById('pg-home').classList.remove('active');
+  document.getElementById('pg-sec').classList.add('active');
+  document.querySelectorAll('.section').forEach(function(el){el.classList.remove('active');});
+  document.getElementById('sec-'+s).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goHome(){
+  document.getElementById('pg-sec').classList.remove('active');
+  document.getElementById('pg-home').classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
